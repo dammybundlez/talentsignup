@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="output.css">
+    <title>Bio</title>
+</head>
+<body class="font-inter ">
+    <header class="bg-white sticky top-0 z-50 shadow-md lg:px-16 px-6">
+        <div class="flex justify-between items-center py-4">
+            <div>
+                <img src="./images/585fc4dedb9eec7720341d5695e795715cdaad29.png" class="lg:w-20 w-16 h-16 rounded-md" alt="">
+            </div>
+            <div>
+                <button class="bg-[#A9A9A9] text-[15px] text-white rounded-6xl lg:py-[14px] py-[10px] px-[30px] rounded-full">Back</button> 
+            </div>
+        </div>
+    </header>
+    <section class="lg:px-16 px-6 my-10">
+        <div class="flex flex-col gap-y-10 mb-12 items-center justify-center">
+            <div class="text-center">
+                <h1 class="lg:text-[30px] text-[20px] font-medium">How do you want to use Talent.ng</h1>
+                <p class="lg:text-[17px] text:text-[12px] text-[#919191] font-light">Pick the option that best describes you</p>
+            </div>
+            <div class="flex gap-x-5 gap-y-5 flex-col lg:flex-row">
+                <div class="focus-box flex flex-col gap-3 rounded-lg items-center justify-center border-2 border-white" id="borderbox">
+                    <img src="./images/30c6476bdb2177dc7b1b323990cb92400ee69148.jpg" class="lg:w-[256px] w-full h-[256px] rounded-t-lg" alt="">
+                    <p class="text-[16px] pb-2 font-medium">As Talent</p>
+                </div>
+                <div class="focus-box flex flex-col gap-3 rounded-lg items-center justify-center border-2 border-white" id="tog">
+                    <img src="./images/03cde9476ea7d9f1aca3bd4f616688a33247c599.jpg" class="lg:w-[256px] w-full h-[256px] rounded-t-lg" alt="">
+                    <p class="text-[16px] pb-2 font-medium">Employer / Recruiter</p>
+                </div>
+                <div class="focus-box flex flex-col gap-3 rounded-lg items-center justify-center border-2 border-white" id="">
+                    <img src="./images/f6a4a3b0d0907e9ddda06f56e4e3e73f676922c9.jpg" class="lg:w-[256px] w-full h-[256px] rounded-t-lg" alt="">
+                    <p class="text-[16px] pb-2 font-medium">Mentor</p>
+                </div>
+            </div>
+            <a href="step-2.html">
+                <button class="bg-[#5C30FF] text-white rounded-md py-3 px-4">Continue</button>
+            </a>   
+        </div>
+    </section>
+</body>
+<script>
+   document.addEventListener('DOMContentLoaded', () => {
+    const boxes = document.querySelectorAll('.focus-box');
+
+    boxes.forEach(box => {
+      box.addEventListener('click', (e) => {
+        e.stopPropagation();
+        
+        boxes.forEach(b => {
+          b.classList.remove('border-[#5C30FF]');
+          b.classList.add('border-white');
+        });
+        box.classList.add('border-[#5C30FF]');
+        box.classList.remove('border-white');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      boxes.forEach(b => {
+        b.classList.remove('border-[#5C30FF]');
+        b.classList.add('border-white');
+      });
+    });
+  });
+</script>
+</html>

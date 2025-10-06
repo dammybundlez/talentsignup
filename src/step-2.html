@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="output.css">
+    <title>Profile</title>
+
+</head>
+<body class="font-inter">
+    <header class="bg-white sticky top-0 z-50 shadow-md px-6 lg:px-16">
+        <div class="flex justify-between items-center py-4">
+            <div>
+                <img src="./images/585fc4dedb9eec7720341d5695e795715cdaad29.png" class="lg:w-20 w-16 h-16 rounded-md" alt="">
+            </div>
+            <div>
+                <a href="step-1.html" class="bg-[#A9A9A9] text-[15px] text-white rounded-6xl py-[14px] px-[30px] rounded-full w-[40px]">Back</a> 
+                <a href="step-3.html" class="bg-[#222222] text-[15px] text-white rounded-6xl py-[14px] px-[16px] rounded-full w-[40px]">Continue</a>                 
+            </div>
+        </div>
+    </header>
+    
+    <section class=" lg:mt-0 px-6 lg:px-16">
+        <div class="my-52 md:my-20 flex justify-center h-screen items-center mb-10 gap-4">
+            <div class="flex md:flex-row flex-col gap-x-5 gap-y-8 relative justify-between lg:w-[80%] w-full">
+                <div class="md:w-[40%] w-full">
+                    <div class="flex justify-start mb-6">
+                        <span class="text-[17px] font-light text-[#919191]">Step 2/3</span>
+                    </div>
+                    <h2 class="text-[30px] font-medium">Create Your Profile</h2>
+                    <div class="flex flex-col gap-y-5 mt-5">
+                        <div class="flex flex-col gap-y-2">
+                            <label for="First-Name">First Name</label>
+                            <input type="text" class="bg-[#F5F5F5] px-3 py-3 w-full rounded-lg outline-[#a1a1a1]" placeholder="First Name">
+                        </div>
+                        <div class="flex flex-col gap-y-2">
+                            <label for="Last">Last Name</label>
+                            <input type="text" class="bg-[#F5F5F5] px-3 py-3 w-full rounded-lg outline-[#a1a1a1]" placeholder="Last Name">
+                        </div>
+                        <div class="flex flex-col gap-y-2">
+                            <label for="Loaction">Location</label>
+                            <input type="text" class="bg-[#F5F5F5] px-3 py-3 w-full rounded-lg outline-[#a1a1a1]" placeholder="Location">
+                        </div>
+                        <div class="flex flex-col gap-y-2">
+                            <label for="Bio">Bio</label>
+                            <textarea
+                                name="bio"
+                                rows="4"
+                                placeholder="Tell us about yourself..."
+                                class="w-full p-3 border bg-[#F5F5F5] rounded-lg focus:outline-[#a1a1a1] focus:ring-2 focus:ring-[#a1a1a1] resize-none"
+                            ></textarea>
+                        </div>        
+                    </div>
+                </div>
+
+                <div class="md:w-[50%] relative flex flex-col items-center justify-center">
+                    <img src="./images/585fc4dedb9eec7720341d5695e795715cdaad29.png" class="absolute hidden lg:block right-[-5%] top-[15%] z-30 w-24 h-24 shadow-2xl rounded-full" alt="">
+                    <img src="./images/download.svg" class="absolute hidden lg:block left-[-8%] top-[35%] z-30 w-28 h-28" alt="">
+                    <div class="absolute z-10  bottom-[6.5%] left-1/2 bg-[#E0E0E0] shadow-lg -translate-x-1/2 w-[80%] h-10  rounded-full"></div>
+                     <div class="absolute z-0  bottom-[4.5%] left-1/2 -translate-x-1/2 w-[70%] h-10 bg-[#ECECEC] rounded-full"></div>
+                    <div class="relative z-20 bg-[#008B47] inset-0 bg-[repeating-linear-gradient(110deg,rgba(255,255,255,0.1)_0px,rgba(255,255,255,0.1)_10px,transparent_10px,transparent_20px)] rounded-3xl shadow-2xl">
+                        <div class="bg-white rounded-3xl p-3">
+                            <label  for="file-upload" class="lg:w-[391px] w-[320px] h-[317px] flex flex-col items-center justify-center border-gray-300 rounded-xl cursor-pointer bg-[#F5F5F5] transition">
+                                <div id="placeholder" class="flex flex-col items-center justify-center">
+                                    <div class="bg-[#D9D9D9] rounded-2xl mb-5 flex items-center justify-center w-28 h-28 p-6 rounded-full">
+                                        <svg viewBox="0 0 24 24" fill="none"  xmlns="http://www.w3.org/2000/svg" stroke="#000">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier"> <g id="Media / Image_01"> 
+                                                <path id="Vector" d="M3.00005 17.0001C3 16.9355 3 16.8689 3 16.8002V7.2002C3 6.08009 3 5.51962 3.21799 5.0918C3.40973 4.71547 3.71547 4.40973 4.0918 4.21799C4.51962 4 5.08009 4 6.2002 4H17.8002C18.9203 4 19.4801 4 19.9079 4.21799C20.2842 4.40973 20.5905 4.71547 20.7822 5.0918C21 5.5192 21 6.07899 21 7.19691V16.8031C21 17.2881 21 17.6679 20.9822 17.9774M3.00005 17.0001C3.00082 17.9884 3.01337 18.5058 3.21799 18.9074C3.40973 19.2837 3.71547 19.5905 4.0918 19.7822C4.5192 20 5.07899 20 6.19691 20H17.8036C18.9215 20 19.4805 20 19.9079 19.7822C20.2842 19.5905 20.5905 19.2837 20.7822 18.9074C20.9055 18.6654 20.959 18.3813 20.9822 17.9774M3.00005 17.0001L7.76798 11.4375L7.76939 11.436C8.19227 10.9426 8.40406 10.6955 8.65527 10.6064C8.87594 10.5282 9.11686 10.53 9.33643 10.6113C9.58664 10.704 9.79506 10.9539 10.2119 11.4541L12.8831 14.6595C13.269 15.1226 13.463 15.3554 13.6986 15.4489C13.9065 15.5313 14.1357 15.5406 14.3501 15.4773C14.5942 15.4053 14.8091 15.1904 15.2388 14.7607L15.7358 14.2637C16.1733 13.8262 16.3921 13.6076 16.6397 13.5361C16.8571 13.4734 17.0896 13.4869 17.2988 13.5732C17.537 13.6716 17.7302 13.9124 18.1167 14.3955L20.9822 17.9774M20.9822 17.9774L21 17.9996M15 10C14.4477 10 14 9.55228 14 9C14 8.44772 14.4477 8 15 8C15.5523 8 16 8.44772 16 9C16 9.55228 15.5523 10 15 10Z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> 
+                                            </g> 
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <p class="text-gray-600 font-medium">Upload Profile Picture</p>
+                                    <p class="text-sm text-gray-400">Drag and drop image here</p>
+                                </div>
+                                <img id="preview-img" src="" alt="Preview"
+                                        class="hidden w-full h-full object-cover rounded-2xl" />
+                                <input id="file-upload" type="file" class="hidden" accept="image/*" />
+                            </label>
+                            <div class="mt-3">
+                                <h3 class="text-[22px] font-semibold">Akanbi David</h3>
+                                <p class="text-[17px] text-[#919191]">Product Designer</p>
+                            </div>
+                        </div>
+                        <div class="items-center flex justify-center py-4">
+                            <p class="flex items-center justify-center text-white">Status: Available</p>
+                        </div>
+                    </div>
+                </div>   
+            </div>
+        </div>
+    </section>
+</body>
+<script>
+    const input = document.getElementById('file-upload')
+    const uploadPlaceholder = document.getElementById('placeholder');
+    const previewImg = document.getElementById('preview-img');
+    input.addEventListener('change' , (e) => {
+        const file = e.target.files[0];
+
+        if(file){
+            const imageUrl = URL.createObjectURL(file);
+            previewImg.src = imageUrl;
+            uploadPlaceholder.classList.add('hidden');
+            previewImg.classList.remove('hidden');
+        }
+    })
+</script>
+</html>

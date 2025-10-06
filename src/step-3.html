@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="output.css">
+    <script src="https://kit.fontawesome.com/c4993cb090.js" crossorigin="anonymous"></script>
+    <title>Profile</title>
+
+</head>
+<body class="font-inter">
+    <header class="bg-white  sticky w-full top-0 z-50 px-6 lg:px-16 shadow-md">
+        <div class="flex justify-between items-center py-4">
+            <div>
+                <img src="./images/585fc4dedb9eec7720341d5695e795715cdaad29.png" class="w-20 h-16 rounded-md" alt="">
+            </div>
+            <div>
+                <a href="step-2.html" class="bg-[#A9A9A9] text-[15px] text-white rounded-6xl py-[14px] px-[30px] rounded-full w-[40px]">Back</a> 
+                <a href="#" class="bg-[#222222] text-[15px] text-white rounded-6xl py-[14px] px-[16px] rounded-full w-[40px]">Continue</a>                 
+            </div>
+        </div>
+    </header>
+
+    <section class="flex justify-center h-screen items-center my-52 md:my-20 gap-4 px-6 lg:px-16">
+        <div class="flex gap-x-5 flex-col gap-y-8 md:flex-row mb-10 justify-between lg:w-[80%] w-full">
+            <div class="lg:w-[40%] w-full ">
+                <div class="flex justify-start mb-6">
+                    <span class="text-[17px] font-light text-[#919191]">Step 3/3</span>
+                </div>
+                <h2 class="text-[30px] font-medium">Showcase what you do</h2>
+                <div class="flex flex-col gap-y-5 mt-5">
+                    <div class="flex flex-col gap-y-2">
+                        <label for="Categories">What do you do</label>
+                        <div class="relative w-full " x-data="{ open: false, selected: 'Select Category' }">
+                            <button
+                                @click="open = !open"
+                                class="w-full bg-[#F5F5F5]  text-[#000] py-3 px-4 rounded-lg flex justify-between items-center"
+                            >
+                                <span x-text="selected"></span>
+                                <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+
+                            <div x-show="open" @click.outside="open = false"
+                                class="absolute mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-10">
+                                <div @click="selected='UI/UX Designer'; open=false"
+                                    class="px-4 py-3 hover:bg-gray-100 cursor-pointer">UI/UX Designer</div>
+                                <div @click="selected='Product Manager'; open=false"
+                                    class="px-4 py-3 hover:bg-gray-100 cursor-pointer">Product Manager</div>
+                                <div @click="selected='Data Analyst'; open=false"
+                                    class="px-4 py-3 hover:bg-gray-100 cursor-pointer">Data Analyst</div>
+                                <div @click="selected='Software Engineer'; open=false"
+                                    class="px-4 py-3 hover:bg-gray-100 cursor-pointer">Software Engineer</div>
+                                <div @click="selected='Freelancer'; open=false"
+                                    class="px-4 py-3 hover:bg-gray-100 cursor-pointer">Freelancer</div>
+                                <div @click="selected='Digital Marketer'; open=false"
+                                    class="px-4 py-3 hover:bg-gray-100 cursor-pointer">Digital Marketer</div>
+                                <div @click="selected='Photographer'; open=false"
+                                    class="px-4 py-3 hover:bg-gray-100 cursor-pointer">Photographer</div>
+                                <div @click="selected='Customer Support'; open=false"
+                                    class="px-4 py-3 hover:bg-gray-100 cursor-pointer">Customer Support</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-y-2">
+                        <label for="Skills">Your Skills</label>
+                        <div class="relative w-full" 
+                            x-data="{
+                            open: false,
+                            selected: [],
+                            options: [
+                                'HTML & CSS', 'JavaScript', 'React.js', 'TailwindCSS', 'Node.js', 'Python', 'UI/UX Design', 'Project Management'
+                            ],
+                            toggleSelection(skill) {
+                                if (this.selected.includes(skill)) {
+                                this.selected = this.selected.filter(s => s !== skill);
+                                } else {
+                                this.selected.push(skill);
+                                }
+                            }
+                            }">
+  
+                            <div @click="open = !open"
+                                class="w-full bg-[#F5F5F5] rounded-lg py-4 px-3 flex items-center justify-between cursor-pointer">
+                                <span x-show="selected.length === 0" class="text-gray-500 text-sm">Choose Skills</span>
+                                <span x-show="selected.length > 0" class="text-gray-700 text-sm">Add more skills</span>
+
+                                <svg class="w-4 h-4 text-gray-500 ml-2 transition-transform duration-200"
+                                    :class="open ? 'rotate-180' : ''"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div x-show="open"
+                                @click.outside="open = false"
+                                class="absolute mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-10 max-h-48 overflow-y-auto transition-all duration-200">
+                                <template x-for="(skill, index) in options" :key="index">
+                                <div @click="toggleSelection(skill)"
+                                    class="px-4 py-2 text-sm cursor-pointer hover:bg-gray-100 flex justify-between items-center">
+                                    <span x-text="skill"></span>
+                                    <template x-if="selected.includes(skill)">
+                                    <svg class="w-4 h-4 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    </template>
+                                </div>
+                                </template>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <template x-for="(skill, index) in selected" :key="index">
+                                <span class="bg-[#F5F5F5] text-black px-4 py-2 rounded-full text-sm flex items-center">
+                                    <span x-text="skill"></span>
+                                    <button @click="selected.splice(index, 1)" 
+                                            class="ml-2 text-red-600 hover:text-red-800 font-bold">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </span>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-y-2">
+                        <label for="Loaction">Your Stack</label>
+                        <div class="relative w-full" 
+                            x-data="{
+                            open: false,
+                            selected: [],
+                            options: [
+                                'Figma', 'Rive', 'Webflow', 'Lottie', 'Framer'
+                            ],
+                            toggleSelection(skill) {
+                                if (this.selected.includes(skill)) {
+                                this.selected = this.selected.filter(s => s !== skill);
+                                } else {
+                                this.selected.push(skill);
+                                }
+                            }
+                            }">
+                            <!-- select -->
+                            <div @click="open = !open"
+                                class="w-full bg-[#F5F5F5] rounded-lg py-4 px-3 flex items-center justify-between cursor-pointer">
+                                <span x-show="selected.length === 0" class="text-gray-500 text-sm">Choose Tools</span>
+                                <span x-show="selected.length > 0" class="text-gray-700 text-sm">Add more skills</span>
+
+                                <svg class="w-4 h-4 text-gray-500 ml-2 transition-transform duration-200"
+                                    :class="open ? 'rotate-180' : ''"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <!-- options -->
+                            <div x-show="open"
+                                @click.outside="open = false"
+                                class="absolute mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-10 max-h-48 overflow-y-auto transition-all duration-200">
+                                <template x-for="(skill, index) in options" :key="index">
+                                <div @click="toggleSelection(skill)"
+                                    class="px-4 py-2 text-sm cursor-pointer hover:bg-gray-100 flex justify-between items-center">
+                                    <span x-text="skill"></span>
+                                    <template x-if="selected.includes(skill)">
+                                    <svg class="w-4 h-4 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    </template>
+                                </div>
+                                </template>
+                            </div>
+
+                            <!-- selected skills -->
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <template x-for="(skill, index) in selected" :key="index">
+                                <span class="bg-[#F5F5F5] text-black px-4 py-2 rounded-full text-sm flex items-center">
+                                    <span x-text="skill"></span>
+                                    <button @click="selected.splice(index, 1)" 
+                                            class="ml-2 text-red-600 hover:text-red-800 font-bold">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </span>
+                                </template>
+                            </div>
+                        </div>                    
+                    </div>
+                    <div class="flex flex-col gap-y-2">
+                        <label for="Bio">Portfolio Link</label>
+                        <input type="text" class="bg-[#F5F5F5] px-3 py-3 w-full rounded-lg outline-[#a1a1a1]" placeholder="Paste your website link">
+                    </div>        
+                </div>
+            </div>
+            
+            <div class="lg:w-[50%] w-full relative flex flex-col items-center justify-center">
+                <div class="relative">
+                    <img src="./images/585fc4dedb9eec7720341d5695e795715cdaad29.png" class="absolute hidden lg:block right-[-10%] top-[10%] z-30 w-24 h-24 shadow-2xl rounded-full" alt="">
+                    <img src="./images/download.svg" class="absolute lg:block hidden left-[-12%] bottom-[15%] z-30 w-28 h-28" alt="">
+                    <div class="absolute z-10  bottom-[-3%] left-1/2 bg-[#E0E0E0] shadow-lg -translate-x-1/2 w-[80%] h-10  rounded-full"></div>
+                    <div class="absolute z-0  bottom-[-5%] left-1/2 -translate-x-1/2 w-[70%] h-10 bg-[#ECECEC] rounded-full"></div>
+                    <div class="relative z-20 bg-[#008B47] inset-0 bg-[repeating-linear-gradient(110deg,rgba(255,255,255,0.1)_0px,rgba(255,255,255,0.1)_10px,transparent_10px,transparent_20px)] rounded-3xl shadow-2xl">
+                        <div class="bg-white relative rounded-3xl p-3 lg:w-[450px] w-[360px] h-[474px] flex flex-col items-center justify-between">
+                            <div class="mb-3">
+                                <h3 class="text-[22px] font-semibold">Akanbi David</h3>
+                                <p class="text-[17px] text-[#919191]">Product Designer</p>
+                            </div>
+                            <div class="relative items-center">
+                                <div class="w-52 h-20 absolute bg-[#673DFF33] lg:right-32 right-24 top-20 [clip-path:polygon(0_16%,_25%_50%,_0_86%,_76%_86%,_75%_50%,_76%_16%)]"></div>
+                                <div class="w-52 h-20 absolute lg:left-32 left-24 top-20 bg-[#673DFF33] [clip-path:polygon(100%_16%,_75%_50%,_100%_86%,_24%_86%,_25%_50%,_24%_16%)] shadow-lg"></div>
+                                <div class="relative p-4 flex border-[6.4px] border-[#fff] shadow-2xl items-center justify-center bg-[#6C45FF] rounded-full">
+                                    <div class="relative p-2 flex border-[8px] border-[#805DFF] items-center justify-center bg-[#fff] rounded-full">
+                                        <img src="https://i.pravatar.cc/300" alt="Profile" class="w-40 h-40 rounded-full object-cover z-20 p-4 ">
+                                    </div>
+                                </div>
+                                <!-- <div class=" h-20 bg-yellow-400 [clip-path:polygon(100%_16%,_75%_50%,_100%_86%,_24%_86%,_25%_50%,_24%_16%)] shadow-lg"></div> -->
+                            </div>
+                            <div class="flex flex-wrap gap-2 mt-5 justify-center">
+                                <p class="bg-[#F5F5F5] rounded-full px-3 py-1">Presentaion Design</p>
+                                <p class="bg-[#F5F5F5] rounded-full px-3 py-1">Ui/Ux Design</p>
+                                <p class="bg-[#F5F5F5] rounded-full px-3 py-1">Website Design</p>
+                                <p class="bg-[#F5F5F5] rounded-full px-3 py-1">Interface Design</p>
+                                <p class="bg-[#F5F5F5] rounded-full px-3 py-1">Presentaion Design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</html>
